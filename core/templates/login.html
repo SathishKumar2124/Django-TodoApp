@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block  content %}
+
+<div class="flex flex-col min-w-3/4 md:min-w-2/5 gap-10 mt-28">
+            <h1 class="text-purple-500 underlined text-3xl text-center">Login page</h1>
+            <form method="post" class="flex flex-col justify-center items-center gap-6 border p-5 rounded-lg bg-amber-100 font-semibold">
+              {% csrf_token %}
+                <div class="flex justify-around  items-center gap-9">
+                   <label class="text-xl">UserName  </label> 
+                   <input type="text" required placeholder="Enter your Username" class=" border outline-none py-1 px-4 font-semibold text-md focus:ring-2 focus:ring-blue-400 focus:border-blue-400  focus:rounded-xs " name="username" >
+                </div>
+                 <div class="flex justify-between items-center gap-16">
+                   <label class="text-xl -ml-5 ">Password  </label> 
+                   <input type="password" required placeholder="Enter your Password" class=" border outline-none py-1 px-4 font-semibold text-md  focus:ring-2 focus:ring-blue-400 focus:border-blue-400  focus:rounded-xs "  name="password">
+                </div>
+                <div class="w-3/4 flex justify-center items-center">
+                  <input type="submit" value="Login" class="bg-blue-500 text-white w-full hover:cursor-pointer hover:bg-blue-600 py-2 rounded-xl"  >
+                </div>
+                <div class="flex gap-4 font-semibold">
+                  <p>Don't have an account ? </p>
+                  <a href="/signup" class="text-blue-500 underline">Signup</a>
+                </div>
+              </form>
+        </div>
+{% endblock  %}

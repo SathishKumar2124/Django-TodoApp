@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+    <div class="mt-20 flex flex-col gap-5">
+        <div class="mb-10 flex justify-between w-full">
+        <h1 class=" font-semibold text-2xl text-center">Todo App</h1>
+        <a  href="/signout" class="w-24 text-center bg-red-500 text-white p-1">signout</a>
+        </div>
+        <form method="post" class="flex gap-5 mb-8">
+            {% csrf_token %}
+            <input type="text" required placeholder="Enter your Username" class=" border outline-none py-1 px-4 font-semibold text-md focus:ring-2 focus:ring-blue-400 focus:border-blue-400  focus:rounded-xs " name="todo_title" >
+            <input type="submit" value="Add Todo" class="bg-blue-500 text-white  hover:cursor-pointer hover:bg-blue-600 py-2 w-32 rounded-xl"  >
+        </form>
+        <div class="flex justify-center items-center flex-col gap-5 ">
+            <h1 class="font-semibold uppercase text-3xl underline">Todos</h1>
+            {% if todos %}
+                {%for todo in todos%}
+                <form method="post" class='w-full' action="{% url 'update' todo.id %}" >
+                    {% csrf_token %}
+                    <div class="w-full p-3 bg-gray-400 font-semibold flex justify-around items-center">
+                        <input type="checkbox" name="done"
+                        {% if todo.done %}
+                            checked
+                        {% endif %}
+                        >
+                        <div> {{todo.title}}</div> 
+                        <button class="w-20 bg-yellow-400  p-1">update</button>
+                     <a type="submit" href="/delete/{{todo.id}}" class="w-24 text-center bg-red-500 text-white p-1">del</a>
+                    </div>
+                </form>
+                {%endfor%}
+            {%else%}
+                <h1>No Todos...<h1>
+            {%endif%}
+        </div>
+    </div>
+
+
+{% endblock  %}
